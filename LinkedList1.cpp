@@ -13,6 +13,8 @@ class Node{
         data = val;
         next = NULL;
     }
+
+    
 };
 
 
