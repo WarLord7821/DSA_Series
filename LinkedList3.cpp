@@ -39,11 +39,22 @@ class List{     //object of class List makes an empty Linked-List
             head = tail = newNode;  //by default the nextNode pointer inside every newNode is Null
             return;
         }
+        else{
+            newNode -> next = head;
+            head = newNode;
+            return;
+        }
     }
-}
+};
 
 
 int main(){
-    
+    List ll;
+
+    ll.push_forward(1);
+    ll.push_forward(2);
+    ll.push_forward(3);
+
+
     return 0;
 }
