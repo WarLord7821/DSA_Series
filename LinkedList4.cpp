@@ -63,6 +63,7 @@ class List{     //object of class List makes an empty Linked-List
     void print(){
         Node* temp = head;
         if(temp == NULL){
+            cout<<"Null"<<endl;
             return;
         }
 
@@ -70,26 +71,85 @@ class List{     //object of class List makes an empty Linked-List
             cout<<temp->data<<" -> ";
             temp = temp->next;
         }while(temp != NULL);
-        cout<<"Null";
+        cout<<"Null"<<endl;
         return;
     }
+
+    int pop_forward(){    //Delete element from front.
+
+        if(head == NULL){
+            cout<<"Empty List...Can't Delete"<<endl;
+            return -1;
+        }
+
+        Node* pop = head;
+        head = pop->next;
+
+        return pop->data;
+    }
+
+    
 };
 
 
 int main(){
+ 
+    int ch, val;
     List ll;
 
-    ll.push_forward(1);
-    ll.push_forward(2);
-    ll.push_forward(3);
-    ll.print();
-    
-    cout<<endl;
+    do{
+        cout<<endl;
+        cout<<"Choices: "<<endl;
+        cout<<"1. Push_Forward"<<endl;
+        cout<<"2. Push_Backward"<<endl;
+        cout<<"3. Print"<<endl;
+        cout<<"4. Pop_Forward"<<endl;
+        cout<<"5. Exit"<<endl;
 
-    ll.push_backward(4);
-    ll.push_backward(5);
-    ll.push_backward(6);
-    ll.print();
+        cout<<"Enter Choice:"<<endl;
+        cin>>ch;
+        
+
+        switch(ch){
+            
+            
+            case 1: 
+                cout<<"Enter Value: "<<endl;
+                cin>>val;
+                ll.push_forward(val);
+                cout<<"Your List"<<endl;
+                ll.print();
+                break;
+
+            case 2:
+                cout<<"Enter Value: "<<endl;
+                cin>>val;
+                ll.push_backward(val);
+                cout<<"Your List"<<endl;
+                ll.print();
+                break;
+
+            case 3:
+                cout<<"Your List"<<endl<<endl;
+                ll.print();
+                break;
+
+
+            case 4:
+                cout<<"Your Element: "<<ll.pop_forward()<<endl;
+                cout<<"Your List: "<<endl;
+                ll.print();
+                break;
+
+            case 5:
+                cout<<"Exiting..."<<endl;
+                break;
+            
+            default:
+                cout<<"Invalid Input..."<<endl;
+                break;
+        }
+    }while(ch!=5);
 
     return 0;
 }
